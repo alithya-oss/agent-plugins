@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aws-account-closure",
+  "version": "0.1.0",
+  "description": "Close unused AWS accounts in a Landing Zone Accelerator organization: verify IDs against names, report spend and resources, open the config merge request, move accounts to the Suspended OU, then close them. Read-only by default; every change needs an explicit flag.",
+  "author": {
+    "name": "Alithya",
+    "url": "https://github.com/alithya-oss"
+  },
+  "homepage": "https://github.com/alithya-oss/agent-plugins",
+  "repository": "https://github.com/alithya-oss/agent-plugins",
+  "license": "MIT",
+  "keywords": ["agent-plugins", "aws", "organizations", "landing-zone-accelerator", "lza", "finops", "account-closure"]
+}
