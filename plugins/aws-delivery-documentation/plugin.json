@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aws-delivery-documentation",
+  "version": "0.1.0",
+  "description": "Delivery documentation for AWS environments: a French developer access guide (AWS CLI SSO, kubeconfig, EKS access tests, k9s, Freelens, WSL2) filled from read-only AWS facts, and a Markdown to PDF export.",
+  "author": {
+    "name": "Alithya",
+    "url": "https://github.com/alithya-oss"
+  },
+  "homepage": "https://github.com/alithya-oss/agent-plugins",
+  "repository": "https://github.com/alithya-oss/agent-plugins",
+  "license": "MIT",
+  "keywords": ["agent-plugins", "aws", "eks", "documentation", "developer-guide", "iam-identity-center", "sso", "kubeconfig", "freelens", "pdf"]
+}
