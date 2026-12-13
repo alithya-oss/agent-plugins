@@ -1,0 +1,15 @@
+# Skills of the Agent Toolkit for AWS bundled with the aws-cloud-operator plugin.
+# One skill name per line. scripts/sync-aws-toolkit-skills.sh installs each one
+# with `aws agent-toolkit add-skill` and copies it into ./skills/.
+# Do not edit ./skills/<name> by hand: the weekly sync overwrites it.
+aws-auth
+aws-billing-and-cost-management
+aws-cloudformation
+aws-cdk
+aws-iam
+aws-investigation
+aws-networking
+aws-observability
+aws-security
+aws-well-architected-review
+signing-in-to-aws
