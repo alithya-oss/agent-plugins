@@ -1,0 +1,73 @@
+name: Sync AWS Toolkit Skills
+
+on:
+  schedule:
+    # Run weekly on Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+# No default token access; the job below grants only what it needs.
+permissions: {}
+
+concurrency:
+  group: sync-aws-toolkit-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push the chore/sync-aws-toolkit-skills branch (never the default branch)
+      pull-requests: write # open or update the pull request
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install AWS CLI v2
+        # `aws agent-toolkit` needs AWS CLI >= 2.35.0.
+        run: |
+          curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "$RUNNER_TEMP/awscliv2.zip"
+          unzip -q "$RUNNER_TEMP/awscliv2.zip" -d "$RUNNER_TEMP"
+          sudo "$RUNNER_TEMP/aws/install" --update
+          aws --version
+
+      - name: Sync skills from the Agent Toolkit for AWS
+        # The skill catalog is public: no AWS credentials are used or needed.
+        # If a private catalog is ever required, authenticate with OIDC
+        # (aws-actions/configure-aws-credentials + id-token: write), never static keys.
+        run: ./scripts/sync-aws-toolkit-skills.sh
+
+      - name: Summarize changes
+        id: diff
+        run: |
+          git add -N plugins/aws-cloud-operator
+          if git diff --quiet -- plugins/aws-cloud-operator; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "Weekly refresh of the \`aws-cloud-operator\` skills with \`aws agent-toolkit add-skill\` ($(aws --version | cut -d' ' -f1))."
+              echo
+              echo '```'
+              git diff --stat -- plugins/aws-cloud-operator
+              echo '```'
+            } > "$RUNNER_TEMP/summary.md"
+          fi
+
+      - name: Create Pull Request
+        if: steps.diff.outputs.has_changes == 'true'
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: plugins/aws-cloud-operator
+          branch: chore/sync-aws-toolkit-skills
+          delete-branch: true
+          title: "chore: sync aws-cloud-operator skills from the Agent Toolkit for AWS"
+          body-path: ${{ runner.temp }}/summary.md
+          commit-message: "chore: sync aws-cloud-operator skills from the Agent Toolkit for AWS"
+          labels: |
+            dependencies
+            automated

@@ -29,7 +29,7 @@ tasks:
 
   sync:
     desc: Sync all plugin skills from upstream repositories
-    deps: [sync:backstage, sync:likec4, sync:slidev, sync:adr, sync:common-architecture-language-model]
+    deps: [sync:backstage, sync:likec4, sync:slidev, sync:adr, sync:common-architecture-language-model, sync:aws-toolkit]
 
   sync:dry-run:
     desc: Preview all upstream skill changes without writing
@@ -39,6 +39,7 @@ tasks:
       - npx tsx src/sync-slidev-skills.ts --dry-run
       - npx tsx src/sync-adr-skills.ts --dry-run
       - npx tsx src/sync-common-architecture-language-model-skills.ts --dry-run
+      - ./{{.SCRIPTS_DIR}}/sync-aws-toolkit-skills.sh --dry-run
 
   sync:backstage:
     desc: Sync backstage-development skills from upstream repositories
@@ -89,6 +90,16 @@ tasks:
     desc: Preview common-architecture-language-model upstream skill changes without writing
     cmds:
       - npx tsx src/sync-common-architecture-language-model-skills.ts --dry-run
+
+  sync:aws-toolkit:
+    desc: Sync aws-cloud-operator skills from the Agent Toolkit for AWS (needs AWS CLI >= 2.35.0)
+    cmds:
+      - ./{{.SCRIPTS_DIR}}/sync-aws-toolkit-skills.sh {{.CLI_ARGS}}
+
+  sync:aws-toolkit:dry-run:
+    desc: Preview aws-cloud-operator skill changes without writing
+    cmds:
+      - ./{{.SCRIPTS_DIR}}/sync-aws-toolkit-skills.sh --dry-run
 
   deploy:
     desc: Deploy skills and agents to all Multica servers/workspaces (requires MULTICA_TOKEN)
