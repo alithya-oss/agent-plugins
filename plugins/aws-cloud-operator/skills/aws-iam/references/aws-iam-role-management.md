@@ -39,6 +39,7 @@ Do not skip role creation by referencing "pre-existing roles" unless the user ex
    - Include `aws:SourceAccount` with the full account ID.
    - Include `aws:SourceArn` and `aws:SourceAccount` conditions when the assuming service supports them — most major services do, including Glue, CloudTrail, Firehose, Lambda, S3 replication, DataSync, and VPC Flow Logs. Check service documentation if unsure which condition keys a specific service populates.
    - Example:
+
      ```json
      {
        "Version": "2012-10-17",
@@ -55,6 +56,7 @@ Do not skip role creation by referencing "pre-existing roles" unless the user ex
        ]
      }
      ```
+
 3. The trust policy goes in `AssumeRolePolicyDocument`, not in the permissions policy.
 
 ### Permissions policy

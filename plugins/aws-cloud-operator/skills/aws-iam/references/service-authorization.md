@@ -58,6 +58,7 @@ Each service reference JSON contains four top-level arrays:
 - **ConditionKeys** — Condition key definitions with types (String, ArrayOfString, Bool, etc.)
 
 Each Operation entry contains:
+
 - **Name** — The API operation name (e.g., `CreateFunction`)
 - **AuthorizedActions** — IAM actions required, each with `Name`, `Service` (may differ from the queried service for cross-service actions), and optional `Context`
 
